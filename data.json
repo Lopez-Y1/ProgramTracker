@@ -717,5 +717,43 @@
    ]
   }
  ],
- "runs": []
+ "runs": [],
+ "tasks": [
+  {
+   "course": "Anthropic Academy (Claude Corps)",
+   "due": "2027-01-10",
+   "note": "Required for Claude Corps application",
+   "status": "To do",
+   "title": "Complete AI Fluency course",
+   "url": "https://academy.claude.com/",
+   "id": "ai-fluency"
+  },
+  {
+   "course": "Anthropic Academy (Claude Corps)",
+   "due": "2027-01-10",
+   "note": "Required for Claude Corps application",
+   "status": "To do",
+   "title": "Complete Claude 101",
+   "url": "https://academy.claude.com/",
+   "id": "claude-101"
+  },
+  {
+   "course": "MIT Learn",
+   "due": "",
+   "note": "Account created — fill in real dates once the course opens",
+   "status": "To do",
+   "title": "Confirm start date & first assignment deadlines",
+   "url": "",
+   "id": "mit-learn-start"
+  },
+  {
+   "course": "PACT certification",
+   "due": "",
+   "note": "Self-paced — good use of winter break; test when ready",
+   "status": "To do",
+   "title": "Start PACT prep (Business & Finance 6–12)",
+   "url": "",
+   "id": "pact-prep"
+  }
+ ]
 }

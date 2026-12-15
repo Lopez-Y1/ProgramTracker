@@ -1,6 +1,6 @@
 """Rebuild data.json from an ArtifactData export of the "programs" collection.
 
-Usage: python3 -I scripts/export_to_data.py EXPORT_DIR/programs [RUNS_DIR/runs]
+Usage: python3 -I scripts/export_to_data.py EXPORT_DIR/programs [EXPORT_DIR/runs] [EXPORT_DIR/tasks]
 Publishes every field the page shows, including notes, picks and statuses.
 (Edward chose to publish his own notes; publicNote is used only when a program has no note.)
 """
@@ -20,6 +20,7 @@ progs = [{"id": d["id"], "name": d.get("name", ""), "org": d.get("org", ""), "ur
           "note": d.get("note") or d.get("publicNote", ""), "checked": d.get("checked", ""),
           "dates": d.get("dates", []), "ledger": d.get("ledger", [])} for d in load(sys.argv[1])]
 runs = load(sys.argv[2]) if len(sys.argv) > 2 and os.path.isdir(sys.argv[2]) else []
+tasks = load(sys.argv[3]) if len(sys.argv) > 3 and os.path.isdir(sys.argv[3]) else []
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-json.dump({"programs": progs, "runs": runs}, open(os.path.join(root, "data.json"), "w"), indent=1, ensure_ascii=False)
-print(len(progs), "programs,", len(runs), "runs")
+json.dump({"programs": progs, "runs": runs, "tasks": tasks}, open(os.path.join(root, "data.json"), "w"), indent=1, ensure_ascii=False)
+print(len(progs), "programs,", len(runs), "runs,", len(tasks), "tasks")

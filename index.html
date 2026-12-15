@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Program deadline tracker</title>
-<meta name="claude:search" content="A deadline tracker for grad programs, certificates, fellowships and courses. A hover menu switches between a dated timeline, a month calendar and a ledger table of programs whose rows open into a cost statement, key dates and notes, plus a log of automatic re-checks; programs can be added, edited or removed in the page. Calm mist-blue and sage palette set in Times New Roman. Also called an application calendar or admissions planner.">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Program deadline tracker</title>
+<meta name="claude:search" content="A deadline tracker for grad programs, certificates, fellowships and courses. A hover menu switches between a dated timeline, a month calendar and a ledger table of programs whose rows open into a cost statement, key dates and notes, plus a log of automatic re-checks; programs can be added, edited or removed in the page. A separate Coursework tab tracks assignments and due dates for courses in progress, grouped by course with check-off. Calm mist-blue and sage palette set in Times New Roman. Also called an application calendar or admissions planner.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{color-scheme:light dark;
@@ -118,6 +119,22 @@ details:first-of-type{border-top:0}
 .ls .amt{font-variant-numeric:tabular-nums;font-size:16px}
 .st{justify-self:start;font-size:13px;line-height:1.6;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);white-space:nowrap}
 .st.Applying{box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}.st.Applied,.st.Accepted{background:var(--sage);box-shadow:none;color:var(--sagei)}
+.tk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.tk:first-child{border-top:0}
+.tk.done .tnm{text-decoration:line-through;color:var(--past)}
+.tk .cb{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-content:center;padding:0}
+.tk .cb[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.tk .cb[aria-pressed=true]::after{content:"";width:6px;height:11px;border:solid light-dark(#fff,#0f1a1c);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+.tnm{font-size:18px;line-height:1.3}
+.tnm a{text-decoration:none}.tnm a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.tmeta{color:var(--mute);font-size:14px;margin-top:1px}
+.tdue{font-size:14.5px;white-space:nowrap;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.tdue.soon{color:var(--acc)}.tdue.over{color:#b4483c}
+.tedit{border:0;background:none;color:var(--mute);cursor:pointer;font:14px var(--serif);padding:4px 8px;border-radius:8px;min-height:34px}
+.tedit:hover{background:var(--soft);color:var(--ink)}
+.coursehead{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin:0 0 12px}
+.coursehead h3{margin:0;font:400 21px/1.2 var(--serif)}
+.coursehead .csum{font-size:14px;color:var(--mute);white-space:nowrap}
 .chev{width:10px;height:10px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);justify-self:center;transition:transform .2s}
 details[open] .chev{transform:rotate(225deg)}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:6px 22px 24px;background:linear-gradient(var(--soft),var(--card) 80%)}
@@ -161,6 +178,7 @@ label.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
 <button data-go="timeline">Timeline <span>by date</span></button>
 <button data-go="calendar">Calendar <span>month grid</span></button>
 <button data-go="programs">Programs <span>costs and details</span></button>
+<button data-go="tasks">Coursework <span>assignments &amp; due dates</span></button>
 <button data-go="log">Check log <span>auto-verification</span></button>
 <hr>
 <h3>Show</h3>
@@ -188,6 +206,7 @@ label.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
 <section id="v-timeline"></section>
 <section id="v-calendar" hidden></section>
 <section id="v-programs" hidden></section>
+<section id="v-tasks" hidden></section>
 <section id="v-log" hidden></section>
 </div></main>
 
@@ -207,12 +226,23 @@ label.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
 <div class="fa"><button type="button" class="s del" id="e-del">Delete</button><span style="display:flex;gap:8px"><button type="button" class="s" id="e-cancel">Cancel</button><button class="p" type="submit">Save</button></span></div>
 </form></dialog>
 
+<dialog id="tdlg"><form class="ed" id="ted">
+<h2 id="ted-h">Add assignment</h2>
+<label>Assignment<input id="t-title" required placeholder="Problem Set 3"></label>
+<div class="two"><label>Course<input id="t-course" placeholder="MIT Learn — Intro to CS" list="t-courses"><datalist id="t-courses"></datalist></label><label>Status<select id="t-status"></select></label></div>
+<div class="two"><label>Due date <span class="hint">Leave blank if none</span><input id="t-due" type="date"></label><label>Link<input id="t-url" type="url" placeholder="https://"></label></div>
+<label>Note<textarea id="t-note" rows="2"></textarea></label>
+<p class="err" id="t-err" hidden></p>
+<div class="fa"><button type="button" class="s del" id="t-del">Delete</button><span style="display:flex;gap:8px"><button type="button" class="s" id="t-cancel">Cancel</button><button class="p" type="submit">Save</button></span></div>
+</form></dialog>
+
 <script>
 {
 const CATS=["Fellowship","Course","Graduate certificate","Master's","Volunteering","Paid program"];
 const STATUSES=["Considering","Applying","Applied","Accepted","Watch","Passed","Ruled out"];
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const NAMES={timeline:'Timeline',calendar:'Calendar',programs:'Programs',log:'Check log'};
+const NAMES={timeline:'Timeline',calendar:'Calendar',programs:'Programs',tasks:'Coursework',log:'Check log'};
+const TSTATUS=["To do","Doing","Done"];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -222,13 +252,14 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const dayN=d=>Math.round((d-today)/864e5);
 const short=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
 const kindOf=l=>/^\s*(start|begin)/i.test(l)?'start':/recommend/i.test(l)?'rec':'due';
-let RO=false,rows=[],runs=[],col=null,view='timeline',cat='',show='',calM=new Date(today.getFullYear(),today.getMonth(),1),sel=null,editing=null;
+let RO=false,rows=[],runs=[],col=null,tcol=null,tasks=[],tediting=null,view='timeline',cat='',show='',calM=new Date(today.getFullYear(),today.getMonth(),1),sel=null,editing=null;
 const openSet=new Set();
 try{const t=localStorage.getItem('tab');if(NAMES[t])view=t;const c=localStorage.getItem('cat')||'';if(CATS.includes(c))cat=c;const s=localStorage.getItem('show')||'';if(['pick','active'].includes(s))show=s}catch(e){}
 const save=()=>{try{localStorage.setItem('cat',cat);localStorage.setItem('show',show)}catch(e){}};
 
 $('#e-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('#e-status').innerHTML=STATUSES.map(c=>`<option>${c}</option>`).join('');
+$('#t-status').innerHTML=TSTATUS.map(c=>`<option>${c}</option>`).join('');
 function renderPills(){$('#pills').innerHTML=['All',...CATS].map(c=>`<button aria-pressed="${(c==='All'?'':c)===cat}" data-cat="${c==='All'?'':esc(c)}">${esc(c)}</button>`).join('');
 for(const b of document.querySelectorAll('[data-cat]'))b.onclick=()=>{cat=b.dataset.cat;save();render()}}
 
@@ -286,17 +317,48 @@ function srcLink(u){return safeUrl(u)?`<a href="${esc(safeUrl(u))}" target="_bla
 function renderLog(){const L=runs.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 $('#v-log').innerHTML=L.length?L.map(r=>{const d=pd(r.date);const ch=Array.isArray(r.changes)?r.changes:[],fl=Array.isArray(r.flags)?r.flags:[];
 return `<div class="month"><h3>${d?MON[d.getMonth()]+' '+d.getDate():esc(r.date)} <small>${d?d.getFullYear()+' · ':''}${ch.length} change${ch.length===1?'':'s'}, ${fl.length} flag${fl.length===1?'':'s'}</small></h3><div class="list" style="padding:4px 22px 18px">${r.summary?`<p class="meta" style="margin:14px 0 0">${esc(r.summary)}</p>`:''}${ch.length?`<h4 class="logh">Updated automatically</h4><table class="stmt">${ch.map(c=>`<tr><td>${esc(c.program)} · ${esc(c.field)}<span class="meta" style="display:block">${esc(c.from)} → ${esc(c.to)}</span></td><td>${srcLink(c.source)}</td></tr>`).join('')}</table>`:''}${fl.length?`<h4 class="logh">Needs your eyes</h4><table class="stmt">${fl.map(f=>`<tr><td>${esc(f.program)}<span class="meta" style="display:block">${esc(f.issue)}</span></td><td>${srcLink(f.source)}</td></tr>`).join('')}</table>`:''}</div></div>`}).join(''):'<div class="empty">No automatic checks yet. They run at midnight Central on the 1st and 15th of every month.</div>'}
+function tdue(t){return pd(t.due)}
+function tnum(t){const d=tdue(t);return d?d.getTime():9e15}
+function dueLabel(d,done){const n=dayN(d);if(done)return short(d)+', '+d.getFullYear();if(n<0)return 'Overdue · '+short(d);if(n===0)return 'Due today';if(n===1)return 'Due tomorrow';if(n<=7)return 'Due '+short(d);return short(d)+', '+d.getFullYear()}
+function taskHtml(t){const d=tdue(t),done=t.status==='Done',n=d?dayN(d):null;
+const due=d?`<span class="tdue${done?'':n<0?' over':n<=7?' soon':''}">${dueLabel(d,done)}</span>`:`<span class="tdue">${done?'':'No due date'}</span>`;
+const u=safeUrl(t.url);const nm=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t.title)}</a>`:esc(t.title);
+const meta=[t.status==='Doing'?'In progress':'',esc(t.note||'')].filter(Boolean).join(' · ');
+return `<div class="tk${done?' done':''}">${RO?`<span class="cb" aria-pressed="${done}"></span>`:`<button class="cb" data-cb="${esc(t.id)}" aria-pressed="${done}" aria-label="Toggle done"></button>`}<div><div class="tnm">${nm}</div>${meta?`<div class="tmeta">${meta}</div>`:''}</div><span style="display:flex;align-items:center;gap:10px">${due}${RO?'':`<button class="tedit" data-ted="${esc(t.id)}">Edit</button>`}</span></div>`}
+function renderTasks(){const courses=[...new Set(tasks.map(t=>t.course).filter(Boolean))].sort();
+$('#t-courses').innerHTML=courses.map(c=>`<option value="${esc(c)}">`).join('');
+const active=tasks.filter(t=>t.status!=='Done');
+const dueWk=active.filter(t=>{const d=tdue(t);return d&&dayN(d)>=0&&dayN(d)<=7}).length;
+const over=active.filter(t=>{const d=tdue(t);return d&&dayN(d)<0}).length;
+$('#notice').textContent=tasks.length?`${active.length} open · ${dueWk} due this week${over?` · ${over} overdue`:''}`:'No assignments yet';
+if(!tasks.length){$('#v-tasks').innerHTML='<div class="empty">No assignments yet. Use <b>Add assignment</b> to track coursework, due dates and self-paced progress.</div>';return}
+const groups={};for(const t of tasks)(groups[t.course||'Other']=groups[t.course||'Other']||[]).push(t);
+const order=Object.keys(groups).sort((a,b)=>{const ea=Math.min(9e15,...groups[a].filter(t=>t.status!=='Done').map(tnum));const eb=Math.min(9e15,...groups[b].filter(t=>t.status!=='Done').map(tnum));return ea-eb||a.localeCompare(b)});
+let h='';for(const name of order){const ts=groups[name].slice().sort((a,b)=>{const da=a.status==='Done',db2=b.status==='Done';if(da!==db2)return da?1:-1;return tnum(a)-tnum(b)});const open=ts.filter(t=>t.status!=='Done').length;
+h+=`<div class="month"><div class="coursehead"><h3>${esc(name)}</h3><span class="csum">${open?open+' open':'all done'} · ${ts.length} total</span></div><div class="list">${ts.map(taskHtml).join('')}</div></div>`}
+$('#v-tasks').innerHTML=h;
+for(const b of document.querySelectorAll('[data-cb]'))b.onclick=()=>toggleTask(b.dataset.cb);
+for(const b of document.querySelectorAll('[data-ted]'))b.onclick=()=>openTed(tasks.find(t=>t.id===b.dataset.ted))}
+async function toggleTask(id){if(!tcol)return;const t=tasks.find(x=>x.id===id);if(!t)return;const data={...t};delete data.id;data.status=t.status==='Done'?'To do':'Done';try{await tcol.doc(id).set(data)}catch(e){fail(e)}}
+function openTed(t){tediting=t||null;$('#ted-h').textContent=t?'Edit assignment':'Add assignment';$('#t-title').value=t?.title||'';$('#t-course').value=t?.course||'';$('#t-status').value=t?.status||'To do';$('#t-due').value=t?.due||'';$('#t-url').value=t?.url||'';$('#t-note').value=t?.note||'';const dl=$('#t-del');dl.hidden=!t;dl.dataset.c='';dl.textContent='Delete';$('#t-err').hidden=true;$('#tdlg').showModal()}
+$('#t-cancel').onclick=()=>$('#tdlg').close();
+$('#ted').onsubmit=async ev=>{ev.preventDefault();const due=$('#t-due').value;if(due&&!pd(due)){const er=$('#t-err');er.textContent='Enter a valid due date or leave it blank.';er.hidden=false;return}const data={title:$('#t-title').value.trim(),course:$('#t-course').value.trim(),status:$('#t-status').value,due,url:$('#t-url').value.trim(),note:$('#t-note').value.trim()};if(!data.title){const er=$('#t-err');er.textContent='Give the assignment a title.';er.hidden=false;return}try{if(tediting)await tcol.doc(tediting.id).set(data);else await tcol.add(data);$('#tdlg').close()}catch(e){fail(e)}};
+$('#t-del').onclick=async()=>{if(!tediting)return;const b=$('#t-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}try{await tcol.doc(tediting.id).delete();$('#tdlg').close()}catch(e){fail(e)}finally{b.dataset.c='';b.textContent='Delete'}};
 function go(v){view=v;try{localStorage.setItem('tab',v)}catch(e){}render()}
-function render(){$('#vname').textContent=NAMES[view];renderPills();renderNext();for(const v in NAMES){$('#v-'+v).hidden=v!==view;document.querySelector(`[data-go=${v}]`).setAttribute('aria-current',v===view)}
+function render(){$('#vname').textContent=NAMES[view];renderPills();renderNext();
+const tk=view==='tasks';$('#pills').style.display=tk?'none':'';$('#add').textContent=tk?'Add assignment':'Add program';if(tk)$('#next').hidden=true;
+const h1=$('h1'),sub=$('.sub');if(!h1.dataset.o){h1.dataset.o=h1.textContent;sub.dataset.o=sub.textContent}
+h1.textContent=tk?'What I’m working on':h1.dataset.o;sub.textContent=tk?'Assignments and due dates for courses in progress, grouped by course. Check things off as you finish.':sub.dataset.o;
+for(const v in NAMES){$('#v-'+v).hidden=v!==view;document.querySelector(`[data-go=${v}]`).setAttribute('aria-current',v===view)}
 for(const b of document.querySelectorAll('[data-show]'))b.setAttribute('aria-current',b.dataset.show===show);
-if(view==='timeline')renderTimeline();else if(view==='calendar')renderCal();else if(view==='programs')renderPrograms();else renderLog()}
+if(view==='timeline')renderTimeline();else if(view==='calendar')renderCal();else if(view==='programs')renderPrograms();else if(view==='tasks')renderTasks();else renderLog()}
 
 function openEd(r){editing=r||null;$('#ed-h').textContent=r?'Edit program':'Add a program';
 $('#e-name').value=r?.name||'';$('#e-org').value=r?.org||'';$('#e-url').value=r?.url||'';$('#e-cost').value=r?.cost||'';
 $('#e-cat').value=r?.cat||CATS[0];$('#e-status').value=r?.status||'Considering';$('#e-note').value=r?.note||'';$('#e-pick').checked=!!r?.pick;
 $('#e-ledger').value=(r?.ledger||[]).map(x=>x.l+' | '+x.a).join('\n');
 $('#e-dates').value=(r?.dates||[]).map(x=>x.d+' '+x.l).join('\n');$('#e-checked').value=r?.checked||'';$('#e-pub').value=r?.publicNote||'';const dl=$('#e-del');dl.hidden=!r;dl.dataset.c='';dl.textContent='Delete';$('#e-err').hidden=true;$('#dlg').showModal()}
-function startAdd(){if(!col){$('#notice').textContent='Editing is unavailable in this view.';return}openEd(null)}
+function startAdd(){if(view==='tasks'){if(!tcol){$('#notice').textContent='Editing is unavailable here.';return}openTed(null);return}if(!col){$('#notice').textContent='Editing is unavailable in this view.';return}openEd(null)}
 $('#add').onclick=startAdd;
 $('#e-cancel').onclick=()=>$('#dlg').close();
 $('#ed').onsubmit=async ev=>{ev.preventDefault();
@@ -310,18 +372,21 @@ try{if(editing)await col.doc(editing.id).set(data);else await col.add(data);$('#
 $('#e-del').onclick=async()=>{if(!editing)return;const b=$('#e-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}
 try{await col.doc(editing.id).delete();$('#dlg').close()}catch(e){fail(e)}finally{b.dataset.c='';b.textContent='Delete'}};
 function oldest(){const ds=rows.map(r=>pd(r.checked));const n=ds.filter(d=>!d).length;if(n)return n+' not yet verified';const o=new Date(Math.min(...ds));return 'oldest check '+short(o)+', '+o.getFullYear()}
-async function loadStatic(){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();rows=Array.isArray(j.programs)?j.programs:[];runs=Array.isArray(j.runs)?j.runs:[];RO=true;document.body.classList.add('ro');for(const b of [$('#add'),document.querySelector('[data-act=add]')])b.hidden=true;$('#notice').textContent=`${rows.length} programs · ${oldest()}`;render()}catch(e){$('#notice').textContent='Could not load programs.'}}
+async function loadStatic(){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();rows=Array.isArray(j.programs)?j.programs:[];runs=Array.isArray(j.runs)?j.runs:[];tasks=Array.isArray(j.tasks)?j.tasks:[];RO=true;document.body.classList.add('ro');for(const b of [$('#add'),document.querySelector('[data-act=add]')])b.hidden=true;$('#notice').textContent=`${rows.length} programs · ${oldest()}`;render()}catch(e){$('#notice').textContent='Could not load programs.'}}
 function fail(e){$('#notice').textContent='Could not save: '+(e?.message||'unknown error')+'. You may have view-only access.';$('#dlg').close()}
 
 render();
 (async()=>{const db=await window.claude?.use?.('db');
 if(!db)return loadStatic();
 col=db.collection('programs');
+tcol=db.collection('tasks');
 db.collection('runs').onSnapshot(s=>{runs=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='log')render()},()=>{});
+tcol.onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='tasks')render()},()=>{});
 const tm=setTimeout(()=>{$('#notice').textContent='Still reaching saved programs…'},10000);
 col.onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata?.fromCache)clearTimeout(tm);
 $('#notice').textContent=rows.length?`${rows.length} programs · ${oldest()}`:(s.metadata?.fromCache?'Loading programs…':'No programs yet. Use Add program to start.');render()},
 e=>{clearTimeout(tm);$('#notice').textContent='Could not load programs ('+(e?.code||'error')+').'})})();
 }
 </script>
+<!-- Coursework tab: assignment tracker backed by the tasks collection -->
 </body></html>
