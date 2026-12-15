@@ -7,9 +7,9 @@
    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183053008",
    "cost": "Paid $3,850/wk",
    "cat": "Fellowship",
-   "status": "",
+   "status": "Watch",
    "pick": false,
-   "note": "Rolling applications; next cohort expected January 2027. Full-time for four months; fluent Python required.",
+   "note": "Rolling applications; next cohort expected January 2027. Fluent Python required. Full-time, so it would mean leaving teaching.",
    "checked": "2026-12-15",
    "dates": [],
    "ledger": [
@@ -34,9 +34,9 @@
    "url": "https://bluedot.org/courses/ai-governance",
    "cost": "Free",
    "cat": "Course",
-   "status": "",
-   "pick": false,
-   "note": "About 40 hours total. The part-time cohort is 6–7 hours a week; the intensive is 6–7 hours a day.",
+   "status": "Considering",
+   "pick": true,
+   "note": "About 40 hours total. Part-time is 6–7 hrs/week; the intensive is 6–7 hrs/day, which won't work while teaching.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -70,9 +70,9 @@
    "url": "https://www.anthropic.com/claude-corps",
    "cost": "Paid $85,000",
    "cat": "Paid program",
-   "status": "",
-   "pick": false,
-   "note": "Full-time, 12 months, starts August 2027 (no exact date published). Fellows must be open to relocating; remote placements aren't guaranteed.",
+   "status": "Considering",
+   "pick": true,
+   "note": "Full-time, 12 months, starts August 2027 (no exact date published). Must be open to relocating; remote not guaranteed. Replaces your HISD job, so weigh it against the July 2027 Coordinator search.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -110,9 +110,9 @@
    "url": "https://markcubanai.org/teacherbootcamp",
    "cost": "Free",
    "cat": "Course",
-   "status": "",
+   "status": "Watch",
    "pick": false,
-   "note": "Both closed for now. The bootcamp is 10 monthly 60-minute virtual sessions; the fellowship runs June to May for high school teachers at schools where 40%+ of students are low income.",
+   "note": "Both closed for now. Bootcamp is 10 monthly 60-minute virtual sessions; fellowship runs June to May for high school teachers at 40%+ low-income schools. Watch for the next cycle.",
    "checked": "2026-12-15",
    "dates": [],
    "ledger": [
@@ -137,9 +137,9 @@
    "url": "https://www.edsafeai.org/fellowship",
    "cost": "Free",
    "cat": "Fellowship",
-   "status": "",
+   "status": "Watch",
    "pick": false,
-   "note": "12 months, 2–4 hours a month, starting each January. The next deadline is expected around late November 2027.",
+   "note": "12 months, 2–4 hrs/month, starts each January. Expect the next deadline around late Nov 2027.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -169,9 +169,9 @@
    "url": "https://extension.harvard.edu/academics/programs/international-relations-graduate-program/",
    "cost": "~$42,960",
    "cat": "Master's",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "Admission is earned by completing early courses with good grades, so you can start any term.",
+   "note": "Admission is earned by completing early courses with good grades, so start any term. Earlier ruled out on cost.",
    "checked": "2026-12-15",
    "dates": [],
    "ledger": [
@@ -192,7 +192,7 @@
    "url": "https://extension.harvard.edu/academics/programs/international-relations-graduate-certificate/",
    "cost": "$14,320",
    "cat": "Graduate certificate",
-   "status": "",
+   "status": "Considering",
    "pick": false,
    "note": "No application: you register course by course. Courses can later count toward the IR master's (ALM).",
    "checked": "2026-12-15",
@@ -224,7 +224,7 @@
    "url": "https://iel.org/our-work/epfp/",
    "cost": "$749 + travel",
    "cat": "Fellowship",
-   "status": "",
+   "status": "Considering",
    "pick": false,
    "note": "Eight weeks online, Feb 1 to Mar 26, 2027: eight self-paced modules, four live sessions and one policy project. The D.C. seminar and Hill Day can be done virtually. Open to people working in public education, including at a school district.",
    "checked": "2026-12-15",
@@ -272,9 +272,9 @@
    "url": "https://degree.lamar.edu/online-programs/education/med-teacher-leadership/general-concentration/",
    "cost": "$12,988",
    "cat": "Master's",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "Twelve five-week courses; can be finished in as little as 18 months, with several start dates each term.",
+   "note": "12 five-week courses, as little as 18 months, with more starts each term. HISD pays no master's stipend, so the value is skills and future roles, not salary.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -312,9 +312,9 @@
    "url": "https://www.gse.upenn.edu/our-expertise/living-laboratory-human-agency-ai/ai-at-penn-gse/penn-gse-teacher-inventor-fellowship",
    "cost": "Free",
    "cat": "Fellowship",
-   "status": "",
-   "pick": false,
-   "note": "Starts late January 2027; showcase in May 2027 (exact dates not published). 10 weeks, 2–3 hours a week, mostly online. About a 15-minute application. For current K–12 teachers; no coding needed.",
+   "status": "Applying",
+   "pick": true,
+   "note": "Starts late January 2027; showcase in May 2027 (exact dates not published). 10 weeks, 2–3 hrs/week, mostly online. ~15-minute application. Good fit: a bilingual Opportunity Board tool.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -344,9 +344,9 @@
    "url": "https://unitedwayhouston.org/what-we-do/project-blueprint/",
    "cost": "$1,200",
    "cat": "Course",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "Class 48, Spring 2027. Nonprofit board governance training in a Houston hybrid cohort.",
+   "note": "Class 48, Spring 2027. Nonprofit board governance training, Houston hybrid cohort. Useful for the EMERGE Alumni Board.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -372,9 +372,9 @@
    "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-competency-based-mba-degree/",
    "cost": "$2,833 / term",
    "cat": "Master's",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "About 10-week terms (Track A calendar; other tracks differ). ExcelTrack master's cover the MBA and nursing only.",
+   "note": "About 10-week terms (Track A calendar; other tracks differ). ExcelTrack master's are MBA and nursing only; no education master's. Earlier ruled out for weak Houston name recognition.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -416,9 +416,9 @@
    "url": "https://glasscock.rice.edu/leadership-institute-nonprofit-executives",
    "cost": "$5,045–$5,645",
    "cat": "Graduate certificate",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "10-month continuing-education certificate (not graduate credit) with a practicum for a nonprofit. $250 off for attending an info session.",
+   "note": "10-month continuing-ed certificate (not graduate credit). Practicum could be for EMERGE. $250 off for attending an info session.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -456,9 +456,9 @@
    "url": "https://sparai.org/",
    "cost": "Free",
    "cat": "Fellowship",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "Remote mentored AI policy and governance projects, 5–40 hours a week depending on the project. Unpaid; approved project costs covered, and some hosts offer stipends. Demo Day May 15.",
+   "note": "Remote mentored AI policy/governance projects, 5–40 hrs/week depending on project. Unpaid; approved project costs covered, some hosts offer stipends. Demo Day May 15.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -500,9 +500,9 @@
    "url": "https://www.uh.edu/hobby/mpp/admissions/",
    "cost": "~$17,369 + fees",
    "cat": "Master's",
-   "status": "",
-   "pick": false,
-   "note": "In person, evenings Monday to Thursday, 5:30–8:30. GRE required for applicants below a 3.3 GPA.",
+   "status": "Considering",
+   "pick": true,
+   "note": "In person, evenings Mon–Thu 5:30–8:30. GRE required below a 3.3 GPA. Conflicts with your rule of not doing a UH master's if you attend UH Law.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -536,9 +536,9 @@
    "url": "https://www.uhd.edu/academics/humanities/graduate-programs/master-arts-non-profit-management/graduate-certificate-in-leadership-and-strategic-planning.html",
    "cost": "~$7,978 + fees",
    "cat": "Graduate certificate",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "18 credits (6 courses). UHD points applicants below a 3.0 GPA to this certificate. Fall 2027 deadline not published; ask the program.",
+   "note": "18 credits (6 courses). UHD suggests this certificate for applicants below a 3.0 GPA. Fall 2027 deadline not published for this certificate; ask the program.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -572,9 +572,9 @@
    "url": "https://www.uhd.edu/academics/humanities/graduate-programs/master-arts-non-profit-management/index.aspx",
    "cost": "~$15,920 + fees",
    "cat": "Master's",
-   "status": "",
+   "status": "Considering",
    "pick": false,
-   "note": "36 credits, fully online, includes an internship. A 3.0 GPA is expected; conditional admission is possible below that.",
+   "note": "36 credits, fully online, includes an internship. 3.0 GPA wanted; below that, conditional admission is possible. Separate university, but in the UH System.",
    "checked": "2026-12-15",
    "dates": [
     {
@@ -616,9 +616,9 @@
    "url": "https://www.unv.org/become-online-volunteer",
    "cost": "Free",
    "cat": "Volunteering",
-   "status": "",
-   "pick": false,
-   "note": "Rolling assignments, remote, up to 12 weeks each.",
+   "status": "Considering",
+   "pick": true,
+   "note": "Rolling assignments, remote, up to ~12 weeks each. Look for education research, evaluation or bilingual outreach.",
    "checked": "2026-12-15",
    "dates": [],
    "ledger": [
@@ -643,9 +643,9 @@
    "url": "https://online.utpb.edu/programs/master-of-public-administration/public-administration/",
    "cost": "$14,116",
    "cat": "Master's",
-   "status": "",
+   "status": "Watch",
    "pick": false,
-   "note": "Requires two years of full-time professional work experience. Rolling admission; education focus area available.",
+   "note": "Requires 2 years of full-time professional work experience, so you'd likely qualify around mid-2028. Rolling admission; education focus area available.",
    "checked": "2026-12-15",
    "dates": [
     {

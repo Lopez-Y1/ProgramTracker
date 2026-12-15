@@ -1,8 +1,8 @@
 """Rebuild data.json from an ArtifactData export of the "programs" collection.
 
 Usage: python3 -I scripts/export_to_data.py EXPORT_DIR/programs [RUNS_DIR/runs]
-Only public fields are written: private notes, picks and statuses are left out,
-and publicNote is published as the note.
+Publishes every field the page shows, including notes, picks and statuses.
+(Edward chose to publish his own notes; publicNote is used only when a program has no note.)
 """
 import glob, json, os, sys
 
@@ -16,8 +16,8 @@ def load(folder):
     return out
 
 progs = [{"id": d["id"], "name": d.get("name", ""), "org": d.get("org", ""), "url": d.get("url", ""),
-          "cost": d.get("cost", ""), "cat": d.get("cat", ""), "status": "", "pick": False,
-          "note": d.get("publicNote", ""), "checked": d.get("checked", ""),
+          "cost": d.get("cost", ""), "cat": d.get("cat", ""), "status": d.get("status", ""), "pick": bool(d.get("pick")),
+          "note": d.get("note") or d.get("publicNote", ""), "checked": d.get("checked", ""),
           "dates": d.get("dates", []), "ledger": d.get("ledger", [])} for d in load(sys.argv[1])]
 runs = load(sys.argv[2]) if len(sys.argv) > 2 and os.path.isdir(sys.argv[2]) else []
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
