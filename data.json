@@ -1,0 +1,685 @@
+{
+ "programs": [
+  {
+   "id": "anthropic-fellows",
+   "name": "Anthropic Fellows Program, The Anthropic Institute (Economics & Policy)",
+   "org": "Anthropic",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183053008",
+   "cost": "Paid $3,850/wk",
+   "cat": "Fellowship",
+   "status": "",
+   "pick": false,
+   "note": "Rolling applications; next cohort expected January 2027. Full-time for four months; fluent Python required.",
+   "checked": "2026-12-15",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "+$3,850",
+     "l": "Weekly stipend, 4 months full-time"
+    },
+    {
+     "a": "Included",
+     "l": "Benefits"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "bluedot",
+   "name": "Frontier AI Governance",
+   "org": "BlueDot Impact",
+   "url": "https://bluedot.org/courses/ai-governance",
+   "cost": "Free",
+   "cat": "Course",
+   "status": "",
+   "pick": false,
+   "note": "About 40 hours total. The part-time cohort is 6–7 hours a week; the intensive is 6–7 hours a day.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-27",
+     "l": "Recommended: apply for part-time cohort (also covers Jan 4–9 intensive)"
+    },
+    {
+     "d": "2027-01-04",
+     "l": "Start: part-time cohort (through Feb 14)"
+    },
+    {
+     "d": "2027-01-10",
+     "l": "Apply by: second intensive (Jan 18–23)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$0",
+     "l": "Course fee"
+    },
+    {
+     "a": "$0",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "claude-corps",
+   "name": "Claude Corps, Cohort 3",
+   "org": "Anthropic and CodePath",
+   "url": "https://www.anthropic.com/claude-corps",
+   "cost": "Paid $85,000",
+   "cat": "Paid program",
+   "status": "",
+   "pick": false,
+   "note": "Full-time, 12 months, starts August 2027 (no exact date published). Fellows must be open to relocating; remote placements aren't guaranteed.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-10",
+     "l": "Recommended: finish AI Fluency + Claude 101"
+    },
+    {
+     "d": "2027-01-31",
+     "l": "Recommended submit (deadline on the job posting)"
+    },
+    {
+     "d": "2027-02-28",
+     "l": "Deadline on Anthropic's site"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "+$85,000",
+     "l": "Salary, 12 months"
+    },
+    {
+     "a": "Included",
+     "l": "Medical, dental, vision"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "cuban-bootcamp",
+   "name": "AI Teacher Fellowship and Teacher Bootcamp",
+   "org": "Mark Cuban Foundation",
+   "url": "https://markcubanai.org/teacherbootcamp",
+   "cost": "Free",
+   "cat": "Course",
+   "status": "",
+   "pick": false,
+   "note": "Both closed for now. The bootcamp is 10 monthly 60-minute virtual sessions; the fellowship runs June to May for high school teachers at schools where 40%+ of students are low income.",
+   "checked": "2026-12-15",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "$0",
+     "l": "Fee"
+    },
+    {
+     "a": "+$1,000",
+     "l": "Fellowship stipend"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "edsafe",
+   "name": "EDSAFE AI Vanguard Fellowship",
+   "org": "EDSAFE AI Alliance",
+   "url": "https://www.edsafeai.org/fellowship",
+   "cost": "Free",
+   "cat": "Fellowship",
+   "status": "",
+   "pick": false,
+   "note": "12 months, 2–4 hours a month, starting each January. The next deadline is expected around late November 2027.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-11-30",
+     "l": "2027 cohort deadline (missed)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$0",
+     "l": "Fee"
+    },
+    {
+     "a": "None",
+     "l": "Honorarium"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "hes-ir-alm",
+   "name": "ALM in Extension Studies, International Relations",
+   "org": "Harvard Extension School",
+   "url": "https://extension.harvard.edu/academics/programs/international-relations-graduate-program/",
+   "cost": "~$42,960",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "Admission is earned by completing early courses with good grades, so you can start any term.",
+   "checked": "2026-12-15",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "$42,960",
+     "l": "12 courses × $3,580"
+    },
+    {
+     "a": "~$42,960",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "hes-ir-cert",
+   "name": "International Relations Graduate Certificate",
+   "org": "Harvard Extension School",
+   "url": "https://extension.harvard.edu/academics/programs/international-relations-graduate-certificate/",
+   "cost": "$14,320",
+   "cat": "Graduate certificate",
+   "status": "",
+   "pick": false,
+   "note": "No application: you register course by course. Courses can later count toward the IR master's (ALM).",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-19",
+     "l": "Registration closes for Spring 2027"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$14,320",
+     "l": "4 courses × $3,580"
+    },
+    {
+     "a": "None",
+     "l": "Application fee"
+    },
+    {
+     "a": "$14,320",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "iel-epfp",
+   "name": "Education Policy Fellowship Program (EPFP)",
+   "org": "Institute for Educational Leadership",
+   "url": "https://iel.org/our-work/epfp/",
+   "cost": "$749 + travel",
+   "cat": "Fellowship",
+   "status": "",
+   "pick": false,
+   "note": "Eight weeks online, Feb 1 to Mar 26, 2027: eight self-paced modules, four live sessions and one policy project. The D.C. seminar and Hill Day can be done virtually. Open to people working in public education, including at a school district.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-13",
+     "l": "Application deadline (rolling admissions)"
+    },
+    {
+     "d": "2027-01-27",
+     "l": "Start: orientation"
+    },
+    {
+     "d": "2027-01-31",
+     "l": "Full payment due"
+    },
+    {
+     "d": "2027-03-16",
+     "l": "Washington Policy Seminar (virtual option)"
+    },
+    {
+     "d": "2027-03-17",
+     "l": "Hill Day (virtual option)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$749",
+     "l": "Program fee, paid after acceptance"
+    },
+    {
+     "a": "Not included",
+     "l": "D.C. travel and lodging (optional, virtual option offered)"
+    },
+    {
+     "a": "$749",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "lamar-med",
+   "name": "M.Ed. in Teacher Leadership (online)",
+   "org": "Lamar University",
+   "url": "https://degree.lamar.edu/online-programs/education/med-teacher-leadership/general-concentration/",
+   "cost": "$12,988",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "Twelve five-week courses; can be finished in as little as 18 months, with several start dates each term.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-29",
+     "l": "Apply by: Spring I start (Jan 19)"
+    },
+    {
+     "d": "2027-05-11",
+     "l": "Apply by: Summer 1 start (Jun 1)"
+    },
+    {
+     "d": "2027-07-27",
+     "l": "Apply by: Fall 1 start (Aug 17)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$12,963",
+     "l": "Tuition and distance fee, 36 credits"
+    },
+    {
+     "a": "$25",
+     "l": "Application fee (waived for Fall 1 through Jul 31)"
+    },
+    {
+     "a": "$12,988",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "penn-inventor",
+   "name": "Teacher-Inventor Fellowship",
+   "org": "Penn GSE Living Laboratory",
+   "url": "https://www.gse.upenn.edu/our-expertise/living-laboratory-human-agency-ai/ai-at-penn-gse/penn-gse-teacher-inventor-fellowship",
+   "cost": "Free",
+   "cat": "Fellowship",
+   "status": "",
+   "pick": false,
+   "note": "Starts late January 2027; showcase in May 2027 (exact dates not published). 10 weeks, 2–3 hours a week, mostly online. About a 15-minute application. For current K–12 teachers; no coding needed.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-18",
+     "l": "Recommended submit (rolling; Dec 1 priority passed)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "None listed",
+     "l": "Application fee"
+    },
+    {
+     "a": "up to +$1,000",
+     "l": "Project funding"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "project-blueprint",
+   "name": "Project Blueprint",
+   "org": "United Way of Greater Houston",
+   "url": "https://unitedwayhouston.org/what-we-do/project-blueprint/",
+   "cost": "$1,200",
+   "cat": "Course",
+   "status": "",
+   "pick": false,
+   "note": "Class 48, Spring 2027. Nonprofit board governance training in a Houston hybrid cohort.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-22",
+     "l": "Application deadline"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$1,200",
+     "l": "Program fee, charged only if selected"
+    },
+    {
+     "a": "$1,200",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "purdue-global",
+   "name": "ExcelTrack competency-based MBA",
+   "org": "Purdue Global",
+   "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-competency-based-mba-degree/",
+   "cost": "$2,833 / term",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "About 10-week terms (Track A calendar; other tracks differ). ExcelTrack master's cover the MBA and nursing only.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-06",
+     "l": "Start: winter term"
+    },
+    {
+     "d": "2027-03-24",
+     "l": "Start: spring term"
+    },
+    {
+     "d": "2027-06-09",
+     "l": "Start: summer term"
+    },
+    {
+     "d": "2027-08-25",
+     "l": "Start: fall term"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$2,833",
+     "l": "Tuition, per ~10-week term"
+    },
+    {
+     "a": "Not published",
+     "l": "Resource and program fees"
+    },
+    {
+     "a": "Depends on terms used",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "rice-line",
+   "name": "Leadership Institute for Nonprofit Executives (LINE)",
+   "org": "Rice University, Glasscock School",
+   "url": "https://glasscock.rice.edu/leadership-institute-nonprofit-executives",
+   "cost": "$5,045–$5,645",
+   "cat": "Graduate certificate",
+   "status": "",
+   "pick": false,
+   "note": "10-month continuing-education certificate (not graduate credit) with a practicum for a nonprofit. $250 off for attending an info session.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-13",
+     "l": "Early deadline (passed)"
+    },
+    {
+     "d": "2027-02-28",
+     "l": "General deadline, fall cohort"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$4,995",
+     "l": "Program, modules, coaching, practicum"
+    },
+    {
+     "a": "$300–$900",
+     "l": "Two electives ($150–$450 each)"
+    },
+    {
+     "a": "−$250",
+     "l": "Info-session discount"
+    },
+    {
+     "a": "$5,045–$5,645",
+     "l": "Total"
+    }
+   ]
+  },
+  {
+   "id": "spar",
+   "name": "SPAR (Research Program for AI Risks)",
+   "org": "Kairos",
+   "url": "https://sparai.org/",
+   "cost": "Free",
+   "cat": "Fellowship",
+   "status": "",
+   "pick": false,
+   "note": "Remote mentored AI policy and governance projects, 5–40 hours a week depending on the project. Unpaid; approved project costs covered, and some hosts offer stipends. Demo Day May 15.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-13",
+     "l": "Applications close (open Dec 16)"
+    },
+    {
+     "d": "2027-02-01",
+     "l": "Decisions"
+    },
+    {
+     "d": "2027-02-08",
+     "l": "Start: projects run through May 10"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$0",
+     "l": "Fee"
+    },
+    {
+     "a": "Covered",
+     "l": "Approved project costs"
+    },
+    {
+     "a": "Some hosts",
+     "l": "Stipend"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "uh-mpp",
+   "name": "Master of Public Policy (MPP)",
+   "org": "UH Hobby School of Public Affairs",
+   "url": "https://www.uh.edu/hobby/mpp/admissions/",
+   "cost": "~$17,369 + fees",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "In person, evenings Monday to Thursday, 5:30–8:30. GRE required for applicants below a 3.3 GPA.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-03-01",
+     "l": "Recommended submit: Fall 2027 priority (scholarships)"
+    },
+    {
+     "d": "2027-08-01",
+     "l": "Final domestic deadline, Fall 2027"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$17,369",
+     "l": "Tuition, 39 credits × $445.36 (2026–27 resident rate)"
+    },
+    {
+     "a": "Not included",
+     "l": "Required university fees"
+    },
+    {
+     "a": "~$17,369",
+     "l": "Total, tuition only"
+    }
+   ]
+  },
+  {
+   "id": "uhd-cert-lsp",
+   "name": "Graduate Certificate in Leadership and Strategic Planning",
+   "org": "University of Houston-Downtown",
+   "url": "https://www.uhd.edu/academics/humanities/graduate-programs/master-arts-non-profit-management/graduate-certificate-in-leadership-and-strategic-planning.html",
+   "cost": "~$7,978 + fees",
+   "cat": "Graduate certificate",
+   "status": "",
+   "pick": false,
+   "note": "18 credits (6 courses). UHD points applicants below a 3.0 GPA to this certificate. Fall 2027 deadline not published; ask the program.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2027-01-04",
+     "l": "Spring 2027 deadline"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$7,943",
+     "l": "Tuition, 18 credits × $441.25 (TX resident)"
+    },
+    {
+     "a": "up to $168/credit",
+     "l": "Possible certificate charge"
+    },
+    {
+     "a": "$35",
+     "l": "Application fee"
+    },
+    {
+     "a": "~$7,978",
+     "l": "Total, before fees"
+    }
+   ]
+  },
+  {
+   "id": "uhd-ma-npm",
+   "name": "MA in Nonprofit Management",
+   "org": "University of Houston-Downtown",
+   "url": "https://www.uhd.edu/academics/humanities/graduate-programs/master-arts-non-profit-management/index.aspx",
+   "cost": "~$15,920 + fees",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "36 credits, fully online, includes an internship. A 3.0 GPA is expected; conditional admission is possible below that.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-18",
+     "l": "Spring 2027 priority deadline"
+    },
+    {
+     "d": "2027-01-04",
+     "l": "Spring 2027 final deadline"
+    },
+    {
+     "d": "2027-08-06",
+     "l": "Fall 2027 deadline"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$15,885",
+     "l": "Tuition, 36 credits × $441.25 (TX resident)"
+    },
+    {
+     "a": "$35",
+     "l": "Application fee"
+    },
+    {
+     "a": "$728",
+     "l": "Mandatory fees, per term at 9+ credits"
+    },
+    {
+     "a": "~$15,920",
+     "l": "Total, before term fees"
+    }
+   ]
+  },
+  {
+   "id": "un-online",
+   "name": "Online Volunteering",
+   "org": "UN Volunteers (UNV)",
+   "url": "https://www.unv.org/become-online-volunteer",
+   "cost": "Free",
+   "cat": "Volunteering",
+   "status": "",
+   "pick": false,
+   "note": "Rolling assignments, remote, up to 12 weeks each.",
+   "checked": "2026-12-15",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "None listed",
+     "l": "Fee"
+    },
+    {
+     "a": "None",
+     "l": "Pay or allowance"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "utpb-mpa",
+   "name": "Online MPA",
+   "org": "UT Permian Basin",
+   "url": "https://online.utpb.edu/programs/master-of-public-administration/public-administration/",
+   "cost": "$14,116",
+   "cat": "Master's",
+   "status": "",
+   "pick": false,
+   "note": "Requires two years of full-time professional work experience. Rolling admission; education focus area available.",
+   "checked": "2026-12-15",
+   "dates": [
+    {
+     "d": "2026-12-28",
+     "l": "Apply by: Spring A (starts Jan 11)"
+    },
+    {
+     "d": "2027-03-01",
+     "l": "Apply by: Spring B (starts Mar 15)"
+    },
+    {
+     "d": "2027-04-26",
+     "l": "Apply by: Summer A (starts May 10)"
+    },
+    {
+     "d": "2027-06-14",
+     "l": "Apply by: Summer B (starts Jun 28)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$14,075.64",
+     "l": "Tuition, 36 credits"
+    },
+    {
+     "a": "$40",
+     "l": "Application fee"
+    },
+    {
+     "a": "$14,115.64",
+     "l": "Total"
+    }
+   ]
+  }
+ ],
+ "runs": []
+}
