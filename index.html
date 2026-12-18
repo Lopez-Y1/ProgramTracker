@@ -28,6 +28,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu.open .lines i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.menu.open .lines i:nth-child(2){opacity:0}.menu.open .lines i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 .drawer{position:absolute;top:50px;left:0;width:270px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
 .menu.open .drawer{opacity:1;visibility:visible;transform:none}
+.drawer{max-height:calc(100vh - 90px);overflow-y:auto}
 .drawer h3{font:400 13px/1 var(--serif);color:var(--mute);margin:12px 12px 6px}
 .drawer button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;font:17px var(--serif);color:var(--ink);padding:10px 12px;border-radius:10px;min-height:44px;cursor:pointer}
 .drawer button:hover{background:var(--soft)}
@@ -186,6 +187,7 @@ label.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
 <button data-show="pick">My picks <span>★</span></button>
 <button data-show="active">Hide passed and ruled out</button>
 <hr>
+<div id="fldmenu"></div>
 <button data-act="add">Add a program <span>+</span></button>
 </nav>
 </div>
@@ -214,6 +216,7 @@ label.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
 <h2 id="ed-h">Add program</h2>
 <label>Program title<input id="e-name" required></label>
 <div class="two"><label>Hosted by<input id="e-org"></label><label>Type<select id="e-cat"></select></label></div>
+<div class="two"><label>Field<input id="e-field" list="e-fields" placeholder="Congress & government"><datalist id="e-fields"></datalist></label><label>Fit for you<select id="e-fit"><option value="">Not rated</option><option>Strong</option><option>Moderate</option><option>Long shot</option></select></label></div>
 <label>Link<input id="e-url" type="url" placeholder="https://"></label>
 <div class="two"><label>Cost, in short<input id="e-cost" placeholder="$7,943 + fees"></label><label>Status<select id="e-status"></select></label></div>
 <label>Cost statement <span class="hint">One line each: item | amount. Start a line with "Total" to draw the total rule.</span><textarea id="e-ledger" rows="4" placeholder="Tuition (18 credits × $441.25) | $7,943&#10;Application fee | $35&#10;Total | $7,978"></textarea></label>
@@ -252,7 +255,7 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 const dayN=d=>Math.round((d-today)/864e5);
 const short=d=>MON[d.getMonth()].slice(0,3)+' '+d.getDate();
 const kindOf=l=>/^\s*(start|begin)/i.test(l)?'start':/recommend/i.test(l)?'rec':'due';
-let RO=false,rows=[],runs=[],col=null,tcol=null,tasks=[],tediting=null,view='timeline',cat='',show='',calM=new Date(today.getFullYear(),today.getMonth(),1),sel=null,editing=null;
+let fld='',RO=false,rows=[],runs=[],col=null,tcol=null,tasks=[],tediting=null,view='timeline',cat='',show='',calM=new Date(today.getFullYear(),today.getMonth(),1),sel=null,editing=null;
 const openSet=new Set();
 try{const t=localStorage.getItem('tab');if(NAMES[t])view=t;const c=localStorage.getItem('cat')||'';if(CATS.includes(c))cat=c;const s=localStorage.getItem('show')||'';if(['pick','active'].includes(s))show=s}catch(e){}
 const save=()=>{try{localStorage.setItem('cat',cat);localStorage.setItem('show',show)}catch(e){}};
@@ -273,11 +276,12 @@ for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{go(b.datase
 for(const b of document.querySelectorAll('[data-show]'))b.onclick=()=>{show=b.dataset.show;save();setOpen(false);render()};
 document.querySelector('[data-act=add]').onclick=()=>{setOpen(false);startAdd()};
 
-function filtered(){return rows.filter(r=>(!cat||r.cat===cat)&&(show!=='pick'||r.pick)&&(show!=='active'||!['Passed','Ruled out'].includes(r.status)))}
-function events(list){const ev=[];for(const r of list)for(const x of (r.dates||[])){const d=pd(x.d);if(d)ev.push({d,l:x.l||'',k:kindOf(x.l||''),r})}return ev.sort((a,b)=>a.d-b.d)}
+function filtered(){return rows.filter(r=>(!cat||r.cat===cat)&&(!fld||r.field===fld)&&(show!=='pick'||r.pick)&&(show!=='active'||!['Passed','Ruled out'].includes(r.status)))}
+function events(list){const ev=[];for(const r of list)for(const x of (r.dates||[])){const d=pd(x.d);if(d)ev.push({d,l:x.l||'',k:kindOf(x.l||''),r})}return ev.sort((a,b)=>a.d-b.d||String(a.r.field||'').localeCompare(String(b.r.field||'')))}
+function metaOf(r){return [r.org,r.field,r.fit?r.fit+' fit':'',r.cost].filter(Boolean).map(esc).join(' · ')}
 function left(d){const n=dayN(d);if(n<0)return'Passed';if(n===0)return'Today';if(n===1)return'Tomorrow';return'In '+n+' days'}
 function title(r){const u=safeUrl(r.url);return (r.pick?'<span class="star" title="My pick">★ </span>':'')+(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name))}
-function rowHtml(e){const n=dayN(e.d);return `<div class="row${n<0?' past':''}"><div class="dt"><b>${e.d.getDate()}</b><small>${MON[e.d.getMonth()].slice(0,3)}</small></div><div><span class="kind ${e.k}">${esc(e.l||'Deadline')}</span><div class="nm">${title(e.r)}</div><div class="meta">${esc(e.r.org)} · ${esc(e.r.cost)}</div></div><div class="left${n>=0&&n<=21?' soon':''}">${left(e.d)}</div></div>`}
+function rowHtml(e){const n=dayN(e.d);return `<div class="row${n<0?' past':''}"><div class="dt"><b>${e.d.getDate()}</b><small>${MON[e.d.getMonth()].slice(0,3)}</small></div><div><span class="kind ${e.k}">${esc(e.l||'Deadline')}</span><div class="nm">${title(e.r)}</div><div class="meta">${metaOf(e.r)}</div></div><div class="left${n>=0&&n<=21?' soon':''}">${left(e.d)}</div></div>`}
 
 function renderNext(){const ev=events(rows.filter(r=>!['Passed','Ruled out','Watch'].includes(r.status))).filter(e=>dayN(e.d)>=0&&e.k!=='start').slice(0,3);
 $('#next').innerHTML=ev.map(e=>`<div class="nx"><b>${left(e.d).replace('In ','')}</b><span class="l">${esc(e.l)} · ${short(e.d)}</span><span class="t">${title(e.r)}</span></div>`).join('');$('#next').hidden=!ev.length}
@@ -289,7 +293,7 @@ if(!placed&&dayN(e.d)>=0){flush();last='';h+=`<div class="today">Today · ${MON[
 if(k!==last){flush();last=k}buf+=rowHtml(e)}
 flush();
 const und=list.filter(r=>!(r.dates||[]).some(x=>pd(x.d)));
-if(und.length)h+=`<div class="month"><h3>Rolling <small>no fixed date</small></h3><div class="list">${und.map(r=>`<div class="row"><div class="dt"><b>·</b><small>any</small></div><div><div class="nm">${title(r)}</div><div class="meta">${esc(r.org)} · ${esc(r.cost)}</div></div><div class="left">${esc(r.status)}</div></div>`).join('')}</div></div>`;
+if(und.length)h+=`<div class="month"><h3>Rolling <small>no fixed date</small></h3><div class="list">${und.map(r=>`<div class="row"><div class="dt"><b>·</b><small>any</small></div><div><div class="nm">${title(r)}</div><div class="meta">${metaOf(r)}</div></div><div class="left">${esc(r.status)}</div></div>`).join('')}</div></div>`;
 $('#v-timeline').innerHTML=h||'<div class="empty">No programs match these filters.</div>'}
 
 function renderCal(){const ev=events(filtered());const y=calM.getFullYear(),m=calM.getMonth();const st=new Date(y,m,1-new Date(y,m,1).getDay());
@@ -308,8 +312,8 @@ return `<table class="stmt">${L.map(x=>`<tr class="${/^(total|subtotal|net |cost
 function datesTbl(r){const ds=(r.dates||[]).map(x=>({d:pd(x.d),l:x.l})).filter(x=>x.d).sort((a,b)=>a.d-b.d);
 if(!ds.length)return '<table class="stmt"><tr><td>Rolling</td><td>No fixed date</td></tr></table>';
 return `<table class="stmt">${ds.map(x=>`<tr class="${dayN(x.d)<0?'past':''}"><td>${esc(x.l)}</td><td>${short(x.d)}, ${x.d.getFullYear()}</td></tr>`).join('')}</table>`}
-function renderPrograms(){const list=filtered().slice().sort((a,b)=>((nextEv(a)?.d||9e15)-(nextEv(b)?.d||9e15))||(b.pick?1:0)-(a.pick?1:0));
-$('#v-programs').innerHTML=list.length?`<div class="ledger"><div class="lh"><span>Program</span><span>Next date</span><span>Cost</span><span>Status</span><span></span></div>${list.map(r=>{const n=nextEv(r);return `<details data-id="${esc(r.id)}"${openSet.has(r.id)?' open':''}><summary class="ls"><span><span class="nm">${r.pick?'<span class="star">★ </span>':''}${esc(r.name)}</span><span class="org">${esc(r.org)} · ${esc(r.cat)}</span></span><span class="nd">${n?short(n.d):'Rolling'}<small>${n?esc(n.l):'No fixed date'}</small></span><span class="amt">${esc(r.cost)}</span>${r.status?`<span class="st ${esc(r.status.replace(/\s/g,''))}">${esc(r.status)}</span>`:'<span></span>'}<span class="chev"></span></summary><div class="body"><div><h4>Cost statement</h4>${stmt(r)}</div><div><h4>Key dates</h4>${datesTbl(r)}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:''}<p class="note">${pd(r.checked)?'Verified against the official site '+short(pd(r.checked))+', '+pd(r.checked).getFullYear():'Not yet verified against the official site'}</p><div class="act">${safeUrl(r.url)?`<a class="s" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Visit site</a>`:''}${RO?'':`<button class="s" data-ed="${esc(r.id)}">Edit</button>`}</div></div></details>`}).join('')}</div>`:'<div class="empty">No programs match these filters.</div>';
+function renderPrograms(){const list=filtered().slice().sort((a,b)=>((nextEv(a)?.d||9e15)-(nextEv(b)?.d||9e15))||String(a.field||'').localeCompare(String(b.field||''))||(b.pick?1:0)-(a.pick?1:0));
+$('#v-programs').innerHTML=list.length?`<div class="ledger"><div class="lh"><span>Program</span><span>Next date</span><span>Cost</span><span>Status</span><span></span></div>${list.map(r=>{const n=nextEv(r);return `<details data-id="${esc(r.id)}"${openSet.has(r.id)?' open':''}><summary class="ls"><span><span class="nm">${r.pick?'<span class="star">★ </span>':''}${esc(r.name)}</span><span class="org">${[r.org,r.cat,r.field,r.fit?r.fit+' fit':''].filter(Boolean).map(esc).join(' · ')}</span></span><span class="nd">${n?short(n.d):'Rolling'}<small>${n?esc(n.l):'No fixed date'}</small></span><span class="amt">${esc(r.cost)}</span>${r.status?`<span class="st ${esc(r.status.replace(/\s/g,''))}">${esc(r.status)}</span>`:'<span></span>'}<span class="chev"></span></summary><div class="body"><div><h4>Cost statement</h4>${stmt(r)}</div><div><h4>Key dates</h4>${datesTbl(r)}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:''}<p class="note">${pd(r.checked)?'Verified against the official site '+short(pd(r.checked))+', '+pd(r.checked).getFullYear():'Not yet verified against the official site'}</p><div class="act">${safeUrl(r.url)?`<a class="s" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Visit site</a>`:''}${RO?'':`<button class="s" data-ed="${esc(r.id)}">Edit</button>`}</div></div></details>`}).join('')}</div>`:'<div class="empty">No programs match these filters.</div>';
 for(const d of document.querySelectorAll('#v-programs details'))d.ontoggle=()=>{d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)};
 for(const b of document.querySelectorAll('[data-ed]'))b.onclick=()=>openEd(rows.find(r=>r.id===b.dataset.ed))}
 
@@ -344,8 +348,11 @@ function openTed(t){tediting=t||null;$('#ted-h').textContent=t?'Edit assignment'
 $('#t-cancel').onclick=()=>$('#tdlg').close();
 $('#ted').onsubmit=async ev=>{ev.preventDefault();const due=$('#t-due').value;if(due&&!pd(due)){const er=$('#t-err');er.textContent='Enter a valid due date or leave it blank.';er.hidden=false;return}const data={title:$('#t-title').value.trim(),course:$('#t-course').value.trim(),status:$('#t-status').value,due,url:$('#t-url').value.trim(),note:$('#t-note').value.trim()};if(!data.title){const er=$('#t-err');er.textContent='Give the assignment a title.';er.hidden=false;return}try{if(tediting)await tcol.doc(tediting.id).set(data);else await tcol.add(data);$('#tdlg').close()}catch(e){fail(e)}};
 $('#t-del').onclick=async()=>{if(!tediting)return;const b=$('#t-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}try{await tcol.doc(tediting.id).delete();$('#tdlg').close()}catch(e){fail(e)}finally{b.dataset.c='';b.textContent='Delete'}};
+function renderFields(){const fs=[...new Set(rows.map(r=>r.field).filter(Boolean))].sort();const m=$('#fldmenu');$('#e-fields').innerHTML=fs.map(f=>`<option value="${esc(f)}">`).join('');if(fld&&!fs.includes(fld))fld='';if(!fs.length){m.innerHTML='';return}
+m.innerHTML='<h3>Field</h3>'+['',...fs].map(f=>`<button data-fld="${esc(f)}" aria-current="${f===fld}">${f?esc(f):'All fields'}</button>`).join('')+'<hr>';
+for(const b of m.querySelectorAll('[data-fld]'))b.onclick=()=>{fld=b.dataset.fld;setOpen(false);render()}}
 function go(v){view=v;try{localStorage.setItem('tab',v)}catch(e){}render()}
-function render(){$('#vname').textContent=NAMES[view];renderPills();renderNext();
+function render(){$('#vname').textContent=NAMES[view];renderPills();renderFields();renderNext();
 const tk=view==='tasks';$('#pills').style.display=tk?'none':'';$('#add').textContent=tk?'Add assignment':'Add program';if(tk)$('#next').hidden=true;
 const h1=$('h1'),sub=$('.sub');if(!h1.dataset.o){h1.dataset.o=h1.textContent;sub.dataset.o=sub.textContent}
 h1.textContent=tk?'What I’m working on':h1.dataset.o;sub.textContent=tk?'Assignments and due dates for courses in progress, grouped by course. Check things off as you finish.':sub.dataset.o;
@@ -355,7 +362,7 @@ if(view==='timeline')renderTimeline();else if(view==='calendar')renderCal();else
 
 function openEd(r){editing=r||null;$('#ed-h').textContent=r?'Edit program':'Add a program';
 $('#e-name').value=r?.name||'';$('#e-org').value=r?.org||'';$('#e-url').value=r?.url||'';$('#e-cost').value=r?.cost||'';
-$('#e-cat').value=r?.cat||CATS[0];$('#e-status').value=r?.status||'Considering';$('#e-note').value=r?.note||'';$('#e-pick').checked=!!r?.pick;
+$('#e-cat').value=r?.cat||CATS[0];$('#e-field').value=r?.field||'';$('#e-fit').value=r?.fit||'';$('#e-status').value=r?.status||'Considering';$('#e-note').value=r?.note||'';$('#e-pick').checked=!!r?.pick;
 $('#e-ledger').value=(r?.ledger||[]).map(x=>x.l+' | '+x.a).join('\n');
 $('#e-dates').value=(r?.dates||[]).map(x=>x.d+' '+x.l).join('\n');$('#e-checked').value=r?.checked||'';$('#e-pub').value=r?.publicNote||'';const dl=$('#e-del');dl.hidden=!r;dl.dataset.c='';dl.textContent='Delete';$('#e-err').hidden=true;$('#dlg').showModal()}
 function startAdd(){if(view==='tasks'){if(!tcol){$('#notice').textContent='Editing is unavailable here.';return}openTed(null);return}if(!col){$('#notice').textContent='Editing is unavailable in this view.';return}openEd(null)}
@@ -367,7 +374,7 @@ const bad=lines.filter(l=>{const m=/^(\d{4}-\d{2}-\d{2})(\s|$)/.exec(l);return !
 if(bad.length){const er=$('#e-err');er.textContent='Fix these dates (start each line with YYYY-MM-DD): '+bad.join(' · ');er.hidden=false;return}
 const dates=lines.map(l=>{const m=/^(\d{4}-\d{2}-\d{2})\s*[-–|:,]?\s*(.*)$/.exec(l);return {d:m[1],l:m[2]}});
 const ledger=$('#e-ledger').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf('|');return i<0?{l,a:''}:{l:l.slice(0,i).trim(),a:l.slice(i+1).trim()}});
-const data={name:$('#e-name').value.trim(),org:$('#e-org').value.trim(),url:$('#e-url').value.trim(),cost:$('#e-cost').value.trim(),cat:$('#e-cat').value,status:$('#e-status').value,note:$('#e-note').value.trim(),pick:$('#e-pick').checked,checked:$('#e-checked').value,publicNote:$('#e-pub').value.trim(),dates,ledger};
+const data={name:$('#e-name').value.trim(),org:$('#e-org').value.trim(),url:$('#e-url').value.trim(),cost:$('#e-cost').value.trim(),cat:$('#e-cat').value,field:$('#e-field').value.trim(),fit:$('#e-fit').value,status:$('#e-status').value,note:$('#e-note').value.trim(),pick:$('#e-pick').checked,checked:$('#e-checked').value,publicNote:$('#e-pub').value.trim(),dates,ledger};
 try{if(editing)await col.doc(editing.id).set(data);else await col.add(data);$('#dlg').close()}catch(e){fail(e)}};
 $('#e-del').onclick=async()=>{if(!editing)return;const b=$('#e-del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to delete';return}
 try{await col.doc(editing.id).delete();$('#dlg').close()}catch(e){fail(e)}finally{b.dataset.c='';b.textContent='Delete'}};

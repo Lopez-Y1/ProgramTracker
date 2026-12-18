@@ -374,6 +374,526 @@
    ]
   },
   {
+   "id": "pf-apaics",
+   "name": "APAICS Congressional Fellowship",
+   "org": "Asian Pacific American Institute for Congressional Studies",
+   "url": "https://www.apaics.org/congressional-fellowship",
+   "cost": "Paid (monthly stipend)",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": false,
+   "note": "12 months in DC, Aug 30, 2027 to Aug 25, 2028. You meet the completed-degree rule, but the program centers AANHPI representation, so it's a weaker mission match for you than CHCI. Due tomorrow, and one listing warns the form may shut off at midnight tonight. Only worth it if an essay is nearly ready.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2026-12-18",
+     "l": "Application deadline, 11:59 PM ET"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Amount not posted",
+     "l": "Monthly educational stipend"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-capital",
+   "name": "Capital Fellows Programs (2028–29 cycle)",
+   "org": "Sacramento State, Center for California Studies",
+   "url": "https://www.csus.edu/center/center-california-studies/capital-fellows/",
+   "cost": "Paid stipend + benefits",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": false,
+   "note": "10–11 months full-time in California's legislature, executive branch or courts. You clear the 2.5 GPA minimum. You'd need a clear reason for California specifically. Applications open around Aug 31.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2026-11-10",
+     "l": "2027–28 deadline (missed)"
+    },
+    {
+     "d": "2027-11-09",
+     "l": "Estimated deadline, 2028–29 cycle"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Paid",
+     "l": "Monthly stipend, health/dental/vision"
+    },
+    {
+     "a": "Included",
+     "l": "Six graduate units + certificate"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-chci-ppf",
+   "name": "CHCI Public Policy Fellowship (2028–29 cycle)",
+   "org": "Congressional Hispanic Caucus Institute",
+   "url": "https://chci.org/programs/public-policy-fellowship-program/",
+   "cost": "Paid",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": true,
+   "note": "Nine months in DC for recent grads committed to the Latino community. The bachelor's must be within three years of the start, so you're still eligible for the 2028–29 class. Your best congressional match on paper. Applications opened Aug 15 last cycle.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2026-12-01",
+     "l": "2027–28 deadline (missed)"
+    },
+    {
+     "d": "2027-12-01",
+     "l": "Estimated deadline, 2028–29 cycle"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Amount on CHCI site",
+     "l": "Paid fellowship"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-cls",
+   "name": "Cooperative Leaders and Scholars (CLS)",
+   "org": "Cooperative Development Foundation",
+   "url": "https://www.cdf.coop/cls",
+   "cost": "Free + $600 honorarium",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": false,
+   "note": "Eight months part-time, Apr to Dec 2027, with two in-person weeks: Louisiana Apr 12–16 (a school week, so you'd need leave) and DC Oct 4–8. You qualify as someone new to co-ops. Your entrepreneurship coursework (The Garage, Corporate Entrepreneurship) and EMERGE work fit; frame co-ops around economic mobility for first-gen families.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-01-08",
+     "l": "Recommended submit"
+    },
+    {
+     "d": "2027-01-11",
+     "l": "Application deadline, 11:59 PM ET"
+    },
+    {
+     "d": "2027-02-05",
+     "l": "Decisions"
+    },
+    {
+     "d": "2027-04-07",
+     "l": "Start: virtual kickoff"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "+$600",
+     "l": "Honorarium"
+    },
+    {
+     "a": "+$1,000 travel",
+     "l": "Travel stipend, lodging and most meals for two in-person weeks"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-coro-stl",
+   "name": "Coro Fellows Program in Public Affairs, St. Louis",
+   "org": "Coro at UMSL",
+   "url": "https://www.corostl.org/become-a-fellow",
+   "cost": "Free + need-based stipend",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": true,
+   "note": "Full-time from early September 2027 through spring 2028 in St. Louis, so it would replace teaching next year. Selection Day is early March. Your strongest match on this list for leadership: Student Senate president, a $500K+ budget, Board of Trustees briefings and the governance framework. Selection Day tests exactly that, and GPA counts for little.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-01-08",
+     "l": "Recommended submit"
+    },
+    {
+     "d": "2027-01-12",
+     "l": "Application deadline (national Coro site; St. Louis page says early January)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "$0",
+     "l": "Tuition"
+    },
+    {
+     "a": "+$500–$1,200",
+     "l": "Need-based monthly stipend, on request"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-dunn",
+   "name": "James H. Dunn, Jr. Memorial Fellowship",
+   "org": "Illinois Office of the Governor",
+   "url": "https://gov.illinois.gov/about/opportunities.html",
+   "cost": "Paid $43,500",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": false,
+   "note": "One year in Springfield or Chicago, with one Washington, DC placement. You're inside the 18-month degree window. They weigh academic honors: lead with Dell Scholar, EMERGE Scholar and the Senate presidency, since the 2.68 GPA is the weak spot. Would replace teaching.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-02-05",
+     "l": "Recommended submit"
+    },
+    {
+     "d": "2027-02-12",
+     "l": "Application deadline"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "+$43,500",
+     "l": "Salary, 12 months"
+    },
+    {
+     "a": "Included",
+     "l": "State benefits"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-ewc",
+   "name": "East-West Center Young Professionals Program (Summer 2027)",
+   "org": "East-West Center in Washington",
+   "url": "https://www.eastwestcenter.org/apply/young-professionals-program",
+   "cost": "Paid $2,000/mo full-time",
+   "cat": "Paid program",
+   "status": "Watch",
+   "pick": false,
+   "note": "Three application rounds a year; the fall 2026 round closed Oct 4, and the summer 2027 date isn't posted yet, so check in February. Summer is about three months; remote is allowed at 20–40 hrs/week on Eastern hours. Your UN office benchmarking, Excel/Tableau/R and data consolidation match their research work.",
+   "checked": "2026-12-17",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "+$2,000 / month",
+     "l": "Stipend, full-time (prorated for part-time)"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-field",
+   "name": "FIELD Fellowship",
+   "org": "The Farmlink Project",
+   "url": "https://www.farmlinkproject.org/field-fellowship",
+   "cost": "Paid summer stipend",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": false,
+   "note": "Spring: 10-week remote course, 10–12 hrs/week. Summer: full-time, in-person immersion, which fits a teacher's summer. Open to people one year out of college, so you qualify through about August 2027. The 2027 deadline isn't posted; email stella.delp@farmlinkproject.org. Community Health (A) and your advising work help; no food-systems experience needed.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-01-05",
+     "l": "Estimated deadline (last cycle's date; 2027 not posted)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Paid",
+     "l": "Living stipend, summer immersion (ProFellow lists $6,000)"
+    },
+    {
+     "a": "Covered",
+     "l": "Travel to and from immersion site"
+    },
+    {
+     "a": "If needed",
+     "l": "Need-based stipend for the spring course"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-fulbright-eta",
+   "name": "Fulbright English Teaching Assistantship (2028–29)",
+   "org": "IIE and U.S. Department of State",
+   "url": "https://us.fulbrightonline.org/",
+   "cost": "Fully funded",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": true,
+   "note": "6–12 months abroad starting in 2028. A year of classroom teaching plus native Spanish makes you a strong ETA candidate, especially for Latin America or Spain. The application opens in spring 2027. Ask Lehigh's fellowships office whether it supports alumni and when its earlier campus deadline falls.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-10-05",
+     "l": "Estimated national deadline (2026's was Oct 6)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Covered",
+     "l": "Travel, living stipend, health benefits"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-govai",
+   "name": "GovAI DC Summer Fellowship (2028 cycle)",
+   "org": "Centre for the Governance of AI",
+   "url": "https://www.governance.ai/post/dc-summer-fellowship-2027",
+   "cost": "Paid stipend",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": false,
+   "note": "Three months full-time in DC (2027 runs Jun 7 to Aug 27, which overlaps the school year's end). Fits your AI governance plans (BlueDot, SPAR). Finishing those first would make a 2028 application much stronger.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2026-11-22",
+     "l": "2027 deadline (missed)"
+    },
+    {
+     "d": "2027-11-21",
+     "l": "Estimated deadline, 2028 cycle"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Paid",
+     "l": "Stipend, 3 months"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-greenlining",
+   "name": "Greenlining Leadership Academy Summer Associate",
+   "org": "The Greenlining Institute",
+   "url": "https://greenlining.org/work/leadership-academy/summer-associate-program/",
+   "cost": "Paid ~$1,200 every 2 weeks",
+   "cat": "Paid program",
+   "status": "Considering",
+   "pick": true,
+   "note": "About 8 weeks of paid, full-time summer policy work in Oakland. The 2026 run was Jun 8 to Aug 14, which may overlap HISD's last days. Racial-equity policy plus bilingual community work lines up well with OneGoal, the Mayor's Office internship and the Youth Council.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-02-19",
+     "l": "Estimated deadline (2026's was Feb 20; 2027 not open)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "+$1,200 / 2 weeks",
+     "l": "Stipend (2026 rate)"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-korea",
+   "name": "U.S. Congress–Republic of Korea National Assembly Exchange",
+   "org": "Meridian International Center",
+   "url": "https://meridian.org/project/u-s-congress-republic-of-korea-national-assembly-exchange-program/",
+   "cost": "Fully funded",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": true,
+   "note": "About 2.5 weeks in July (the 2026 program ran Jul 12–29) in DC and Korea, so it fits a teacher's summer. Ages 21–27 with two years of college. You'll need a valid passport. Senate legislative work, the UN office and your IR courses make this a strong fit.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-04-09",
+     "l": "Estimated deadline (application expected spring 2027)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Covered",
+     "l": "Travel, lodging, meals at official events"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-leadnext",
+   "name": "LeadNext: Ambassadors for a Global Future",
+   "org": "The Asia Foundation",
+   "url": "https://asiafoundation.org/program/leadnext/",
+   "cost": "Fully funded",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": true,
+   "note": "June to September, mostly virtual, plus a week-long in-person summit in the U.S. Ages 18–25. Building the Opportunity Board for first-gen students and leading the Senate is the kind of early leadership they select for.",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-05-04",
+     "l": "Estimated deadline (2026's was May 5)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "Covered",
+     "l": "Program, international travel, lodging, meals"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-mmsp",
+   "name": "Marshall-Motley Scholars Program",
+   "org": "NAACP Legal Defense Fund",
+   "url": "https://www.marshallmotleyscholars.org/",
+   "cost": "Full law-school tuition + living costs",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": false,
+   "note": "Only relevant if you're an admitted incoming 1L. It funds future civil rights lawyers serving Black communities in the South. Texas counts, but the mission focus makes this a stretch unless that's your plan. 2027 deadline not posted; past cycles closed in early February.",
+   "checked": "2026-12-17",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "Covered",
+     "l": "Law-school tuition and living costs"
+    },
+    {
+     "a": "Included",
+     "l": "Two-year postgraduate fellowship"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-pauli-murray",
+   "name": "Pauli Murray Fellowship",
+   "org": "ACLU",
+   "url": "https://www.aclu.org/pauli-murray-fellowship",
+   "cost": "Paid",
+   "cat": "Fellowship",
+   "status": "Watch",
+   "pick": false,
+   "note": "The current cohort starts mid-January 2027, so watch for the next call. It's for college grads who've overcome systemic barriers, on ACLU Communications or other national teams. Your first-gen path, InDesign/Canva work and Senate communications fit well.",
+   "checked": "2026-12-17",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "Paid",
+     "l": "Full-time paid position, 18 months"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-pfj",
+   "name": "Partners for Justice Client Advocate Fellowship",
+   "org": "Partners for Justice",
+   "url": "https://partnersforjustice.org/become-an-advocate",
+   "cost": "Paid salary + benefits",
+   "cat": "Paid program",
+   "status": "Watch",
+   "pick": false,
+   "note": "Up to two years full-time as an entry-level client advocate inside a public defender office. Good pre-law experience if you delay law school. Rolling; check whether any 2027 placement is in Texas.",
+   "checked": "2026-12-17",
+   "dates": [],
+   "ledger": [
+    {
+     "a": "Paid",
+     "l": "Salary and benefits, set by host office"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
+   "id": "pf-scoville",
+   "name": "Herbert Scoville Jr. Peace Fellowship (Fall 2027)",
+   "org": "Scoville Fellowship",
+   "url": "https://scoville.org/apply/eligibility/",
+   "cost": "Paid salary + health insurance",
+   "cat": "Fellowship",
+   "status": "Considering",
+   "pick": false,
+   "note": "Six to nine months full-time at a DC peace and security nonprofit, starting Jul 15 to Oct 1, 2027. Eligible as a recent grad. The UN Partnership Office work and IR coursework fit. Gaps: no arms-control or security advocacy yet, and they ask for 'excellent academic accomplishments,' so point to your 2026 upswing (3.24 spring, 3.70 summer).",
+   "checked": "2026-12-17",
+   "dates": [
+    {
+     "d": "2027-02-26",
+     "l": "Estimated deadline, Fall 2027 (last year's was Feb 27)"
+    }
+   ],
+   "ledger": [
+    {
+     "a": "See Benefits page",
+     "l": "Monthly salary"
+    },
+    {
+     "a": "Covered",
+     "l": "Health insurance and travel to DC"
+    },
+    {
+     "a": "$0",
+     "l": "Cost to you"
+    }
+   ]
+  },
+  {
    "id": "project-blueprint",
    "name": "Project Blueprint",
    "org": "United Way of Greater Houston",
@@ -608,7 +1128,7 @@
    "url": "https://www.uhd.edu/academics/humanities/graduate-programs/master-arts-non-profit-management/index.aspx",
    "cost": "~$15,920 + fees",
    "cat": "Master's",
-   "status": "Considering",
+   "status": "Ruled out",
    "pick": false,
    "note": "36 credits, fully online, includes an internship. 3.0 GPA wanted; below that, conditional admission is possible. Separate university, but in the UH System.",
    "checked": "2026-12-15",
